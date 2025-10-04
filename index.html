@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Library</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #fdf6e3;
+    }
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+      color: #333;
+    }
+    #library {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1280px;
+      margin: auto;
+      padding: 20px;
+    }
+    .movie {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 5px 10px 20px rgba(255, 165, 0, 0.5);
+      transition: transform 0.3s;
+    }
+    .movie:hover {
+      transform: scale(1.05);
+    }
+    .movie img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .movie h2 {
+      font-size: 18px;
+      color: #222;
+    }
+    .movie p {
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎬 Movie Library</h1>
+  <div id="library"></div>
+
+  <script>
+    let movies = [
+      { title: "RRR", imageUrl: "https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg", year: 2022 },
+      { title: "Avengers: Endgame", imageUrl: "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg", year: 2019 },
+      { title: "Parasite", imageUrl: "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png", year: 2019 },
+      { title: "Dune", imageUrl: "https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg", year: 2021 },
+      { title: "The Dark Knight", imageUrl: "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Dark_Knight_%282008_film%29.jpg", year: 2008 },
+      { title: "Spirited Away", imageUrl: "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png", year: 2001 },
+      { title: "Inception", imageUrl: "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg", year: 2010 },
+      { title: "Lagaan", imageUrl: "https://upload.wikimedia.org/wikipedia/en/b/b6/Lagaan.jpg", year: 2001 },
+      { title: "Interstellar", imageUrl: "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg", year: 2014 },
+      { title: "Avatar", imageUrl: "https://upload.wikimedia.org/wikipedia/en/d/d6/Avatar_%282009_film%29_poster.jpg", year: 2009 },
+      { title: "Titanic", imageUrl: "https://upload.wikimedia.org/wikipedia/en/1/18/Titanic_%281997_film%29_poster.png", year: 1997 },
+      { title: "Sholay", imageUrl: "https://upload.wikimedia.org/wikipedia/en/5/52/Sholay-poster.jpg", year: 1975 },
+      { title: "Mughal-e-Azam", imageUrl: "https://upload.wikimedia.org/wikipedia/en/3/3a/Mughal-e-azam.jpg", year: 1960 },
+      { title: "Dilwale Dulhania Le Jayenge", imageUrl: "https://upload.wikimedia.org/wikipedia/en/8/80/Dilwale_Dulhania_Le_Jayenge_poster.jpg", year: 1995 },
+      { title: "Star Wars: The Force Awakens", imageUrl: "https://upload.wikimedia.org/wikipedia/en/a/a2/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg", year: 2015 },
+      { title: "3 Idiots", imageUrl: "https://upload.wikimedia.org/wikipedia/en/d/df/3_idiots_poster.jpg", year: 2009 }
+    ];
+
+    function displayMovies() {
+      const library = document.getElementById("library");
+      movies.forEach((movie) => {
+        const movieDiv = document.createElement("div");
+        movieDiv.classList.add("movie");
+
+        const image = document.createElement("img");
+        image.src = movie.imageUrl;
+        image.alt = movie.title;
+
+        const title = document.createElement("h2");
+        title.textContent = movie.title;
+
+        const para = document.createElement("p");
+        para.textContent = "Year: " + movie.year;
+
+        movieDiv.append(image, title, para);
+        library.appendChild(movieDiv);
+      });
+    }
+
+    displayMovies();
+  </script>
+</body>
+</html>
